@@ -15769,6 +15769,11 @@ export interface components {
              * @description States that the product is a one-time purchase.
              */
             recurring_interval?: null;
+            /**
+             * Recurring Interval Count
+             * @description States that the product is a one-time purchase.
+             */
+            recurring_interval_count?: null;
         };
         /** ProductCreateRecurring */
         ProductCreateRecurring: {
@@ -15831,8 +15836,9 @@ export interface components {
             /**
              * Recurring Interval Count
              * @description Number of interval units of the subscription.If this is set to 1 the charge will happen every interval (e.g. every month),if set to 2 it will be every other month, and so on.
+             * @default 1
              */
-            recurring_interval_count?: number | null;
+            recurring_interval_count: number;
         };
         /** ProductEmbed */
         ProductEmbed: {
