@@ -54,10 +54,17 @@ export const CheckoutLinkForm = ({
   onClose,
   productIds,
 }: CheckoutLinkFormProps) => {
-  const { data: discounts } = useDiscounts(organization.id, {
+  const { data: discountsData, fetchNextPage, hasNextPage, isFetching } = useDiscounts(organization.id, {
     limit: 100,
-    sorting: ['name'],
+    sorting: ['-created_at', 'name'],
   })
+  const discounts = discountsData?.pages.flatMap((page) => page.items);
+
+  const onLoadMore = () => {
+    if (hasNextPage && !isFetching) {
+      fetchNextPage();
+    }
+  };
 
   const defaultValues = useMemo<CheckoutLinkCreateForm>(() => {
     if (checkoutLink) {
@@ -292,7 +299,7 @@ export const CheckoutLinkForm = ({
             )}
           />
 
-          {(discounts?.items.length ?? 0) > 0 && (
+          {(discounts?.length ?? 0) > 0 && (
             <FormField
               control={control}
               name="discount_id"
@@ -308,8 +315,11 @@ export const CheckoutLinkForm = ({
                         <SelectTrigger>
                           <SelectValue placeholder="Select a discount" />
                         </SelectTrigger>
-                        <SelectContent>
-                          {discounts?.items.map((discount) => (
+                        <SelectContent
+                          onLoadMore={onLoadMore}
+                          loading={isFetching}
+                        >
+                          {discounts?.map((discount) => (
                             <SelectItem
                               key={discount.id}
                               value={discount.id}
