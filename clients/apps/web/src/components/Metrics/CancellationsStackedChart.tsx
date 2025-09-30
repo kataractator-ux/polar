@@ -11,7 +11,6 @@ import {
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
-  TooltipProps,
   XAxis,
   YAxis,
 } from '@polar-sh/ui/components/ui/chart'
@@ -130,7 +129,12 @@ export default function CancellationsStackedChart({
 
 const StackedChartTooltip = forwardRef<
   HTMLDivElement,
-  TooltipProps<any, string> & { tickFormatter: (timestamp: Date) => string }
+  {
+    active?: boolean
+    label?: string | number
+    payload?: Array<any>
+    tickFormatter: (timestamp: Date) => string
+  }
 >(
   (
     {
@@ -138,8 +142,6 @@ const StackedChartTooltip = forwardRef<
       label,
       payload,
       tickFormatter,
-    }: TooltipProps<any, string> & {
-      tickFormatter: (timestamp: Date) => string
     },
     ref,
   ) => {
@@ -154,7 +156,7 @@ const StackedChartTooltip = forwardRef<
       return null
     }
 
-    const total = payload.reduce((acc, item) => acc + item.value, 0)
+    const total = payload.reduce((acc: number, item: any) => acc + item.value, 0)
 
     return (
       <div
@@ -166,7 +168,7 @@ const StackedChartTooltip = forwardRef<
           <span className="font-medium tabular-nums">{total}</span>
         </div>
         <div className="flex flex-col gap-1.5">
-          {payload.map((item) => {
+          {payload.map((item: any) => {
             return (
               <div
                 key={item.dataKey}
